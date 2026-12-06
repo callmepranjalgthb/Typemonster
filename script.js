@@ -42,10 +42,78 @@ const textContent= document.getElementById('textContent');
 const typingInput= document.getElementById('typingInput');
 const startBtn= document.getElementById('startBtn');
 const restBtn= document.getElementById('resetBtn');
-const wpmELement= document.getElementById('wpmElement');
+const wpmElement= document.getElementById('wpmElement');
 const accuracyElement= document.getElementById('accuracyElement');
 const charactersElement= document.getElementById('charactersElement');
 const progressFill= document.getElementById('progressFill');
 const progressText= document.getElementById('progressText');
-const timerELement= document.getElementById('timer');
+const timerElement= document.getElementById('timer');
 const tryAgainBtn= document.getElementById('tryAgainBtn');
+
+function loadNewText{
+    currentText=texts[Math.floor(Math.random()*texts.length)];
+    displayText();
+}
+function displayText(){
+    textContent.innerHHTML=currentText.split('').map((char,index))=>
+    `<span class="char pending" data-index="${index}">${char}</span>`
+)
+.join('');
+}
+
+function startTest(){
+    isActive=true;
+    startTime=Date.now();
+    typingInput.disabled=false;
+    typingInput.placeholder="Start typing...";
+    typingInput.focus();
+    startBtn.style.display='none';
+    progressText.textCOntent='Test in progress';
+    startTimer();
+}
+function startTimer(){
+    timer=setInterval(()=>{
+        timeleft--;
+        timerElement.querySelector('span').textContent=timeleft;
+        if(timeleft<=0) {
+            endtest();
+        }
+        },1000);
+}
+
+function handleInput(e){
+    if(!isActive) return;
+
+    const inputValue=e.target.value;
+    currentIndex=inputvalue.length;
+
+    updateDisplay(inputValue);
+    updateStats();
+    updateProgress();
+}
+function updateDisplay(inputValue){
+    const chars=document.querySelector('.char');
+    errors=0;
+    totalChars=currentIndex;
+
+    chars.forEach(char, index)=>{
+        char.className='char';
+
+        if(index<inputValue[index]===currentIndex[index]){
+            char.classList.add('correct')
+        }else {
+            char.classList.add('incorrect');
+        }
+        }else if(index===inputValue.length && index< currentText.length){
+        char.classList.add('current');
+    }else{
+        char.classList.add('pending');
+    }
+    })
+}
+
+function updateStats
+
+
+
+
